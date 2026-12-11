@@ -5,13 +5,13 @@ using SmartArm.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Controllers
+
 builder.Services.AddControllers();
 
-// SignalR
+
 builder.Services.AddSignalR();
 
-// MQTT service
+
 builder.Services.AddSingleton<MqttService>();
 
 builder.Services.AddSingleton<IMqttService>(provider =>
@@ -20,7 +20,7 @@ builder.Services.AddSingleton<IMqttService>(provider =>
 builder.Services.AddHostedService<MqttService>(provider =>
     provider.GetRequiredService<MqttService>());
 
-// CORS for the React frontend
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("ReactFrontend", policy =>
