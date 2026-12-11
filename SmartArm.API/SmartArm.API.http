@@ -1,0 +1,63 @@
+
+@SmartArm_API_HostAddress = https://localhost:7191
+
+### Check connection
+GET {{SmartArm_API_HostAddress}}/api/robot/status
+Accept: application/json
+
+###
+
+### Move base
+POST {{SmartArm_API_HostAddress}}/api/robot/move
+Content-Type: application/json
+
+{
+  "motor": "base",
+  "angle": 150
+}
+
+###
+
+### Move shoulder
+POST {{SmartArm_API_HostAddress}}/api/robot/move
+Content-Type: application/json
+
+{
+  "motor": "shoulder",
+  "angle": 45
+}
+
+###
+
+### Move elbow
+POST {{SmartArm_API_HostAddress}}/api/robot/move
+Content-Type: application/json
+
+{
+  "motor": "elbow",
+  "angle": 120
+}
+
+###
+
+### Move gripper
+POST {{SmartArm_API_HostAddress}}/api/robot/move
+Content-Type: application/json
+
+{
+  "motor": "gripper",
+  "angle": 20
+}
+
+###
+
+### Get robot state
+GET {{SmartArm_API_HostAddress}}/api/robot/state
+Accept: application/json
+
+###
+
+### Return to home
+POST {{SmartArm_API_HostAddress}}/api/robot/home
+
+###
